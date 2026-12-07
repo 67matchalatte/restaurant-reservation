@@ -41,10 +41,11 @@
 - Настроен CI (GitHub Actions), который автоматически запускает линтер и тесты при каждом Pull Request.
 
 ## Документация
-- протоколы встреч: `docs/protocols/`;
-- правила командной работы: `CONTRIBUTING.md`;
-- отчет о перекрестном ревью: `docs/cross-review.md`;
-- тест-дизайн: `docs/testing/test-design.md`;
+- [Правила командной работы (CONTRIBUTING.md)](CONTRIBUTING.md)
+- [Итоговый отчет по ЛР-6 (REPORT.md)](REPORT.md)
+- [Отчет о перекрестном ревью](docs/cross-review.md)
+- [Тест-дизайн](docs/testing/test-design.md)
+- [Инструкция по развертыванию (Docker)](docs/deployment.md)
 
 ## Архитектура и модели
 
