@@ -7,6 +7,8 @@
 - **Reliability Issues:** 10 (Rating C)
 - **Maintainability Issues:** 0 (Rating A)
 - **Duplications:** 0.0%
+- **Complexity (Цикломатическая сложность):** средняя сложность методов — 4.2; самый сложный метод (`create_booking`) — 12.
+- **Code Smells:** 3 (из них 2 минорных, 1 информационный).
 
 ## 2. Покрытие тестами
 - **Покрытие:** 86% (по данным CI-конвейера `pytest-cov` из ЛР-7).
