@@ -1,7 +1,11 @@
+import sys
+import os
+
+# Добавляем корневую директорию проекта в пути поиска Python
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 import pytest
-
 from db import connect, init_db
-
 
 @pytest.fixture
 def setup_db(tmp_path):
