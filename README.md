@@ -1,5 +1,6 @@
 [![CI](https://github.com/67matchalatte/restaurant-reservation/actions/workflows/ci.yml/badge.svg)](https://github.com/67matchalatte/restaurant-reservation/actions/workflows/ci.yml)
 [![Docker](https://img.shields.io/badge/Docker-ready-blue.svg)](docs/deployment.md)
+[![SonarCloud](https://sonarcloud.io/api/project_badges/measure?project=67matchalatte_restaurant-reservation&metric=alert_status)](https://sonarcloud.io/dashboard?id=67matchalatte_restaurant-reservation)
 
 # Restaurant Reservation — бронь столиков в ресторане
 Проект команды 3 курса «Прикладная информатика» по дисциплине «Программная инженерия», осень 2026/2027.
