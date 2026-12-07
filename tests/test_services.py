@@ -1,6 +1,7 @@
+from datetime import date, timedelta
+
 import pytest
 
-from datetime import date, timedelta
 from services import create_booking
 
 
@@ -20,9 +21,7 @@ def test_booking_success(setup_db):
     assert number.startswith("B-")
 
 def test_booking_busy(setup_db):
-    # Первая бронь
     create_booking(setup_db, 1, "2030-01-01", "18:00", 2, "Иван", "+79991234567")
-    # Вторая бронь на тот же столик, в тот же слот
     status, msg = create_booking(setup_db, 1, "2030-01-01", "18:00", 2, "Петр", "+79997654321")
     assert status == "busy"
     assert msg is None
@@ -65,6 +64,5 @@ def test_integration_booking_and_notification(setup_db, capsys):
     tomorrow = (date.today() + timedelta(days=1)).isoformat()
     status, number = create_booking(setup_db, 1, tomorrow, "18:00", 2, "Иван", "+79991234567")
     assert status == "ok"
-
     captured = capsys.readouterr()
     assert f"ваша бронь {number}" in captured.out
