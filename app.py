@@ -88,4 +88,4 @@ def admin_action(bid, action):
 init_db()
 
 if __name__ == "__main__":
-    app.run(port=int(os.environ.get("PORT", 5000)), debug=bool(os.environ.get("DEBUG")))
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=bool(os.environ.get("DEBUG")))
