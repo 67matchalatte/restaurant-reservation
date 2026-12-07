@@ -10,13 +10,11 @@ def test_free_tables_all_free(setup_db):
 
 def test_free_tables_excludes_booked(setup_db):
     tomorrow = (date.today() + timedelta(days=1)).isoformat()
-    
     setup_db.execute(
         "INSERT INTO bookings(number, table_id, booking_date, booking_time, guests, name, phone, status) "
         "VALUES ('B-TEST1', 1, ?, '18:00', 2, 'Тест', '+79990000000', 'ПОДТВЕРЖДЕНА')",
         (tomorrow,)
     )
-    
     tables = free_tables(setup_db, tomorrow, "18:00")
     assert len(tables) == 7
     table_ids = [t["id"] for t in tables]
@@ -24,8 +22,6 @@ def test_free_tables_excludes_booked(setup_db):
 
 def test_free_tables_by_guests(setup_db):
     tomorrow = (date.today() + timedelta(days=1)).isoformat()
-    
     tables = free_tables(setup_db, tomorrow, "18:00", guests=6)
-    
     for t in tables:
         assert t["seats"] >= 6
