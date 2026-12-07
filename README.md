@@ -34,7 +34,7 @@
 
 ### Запуск тестов
 Для запуска автотестов (включая проверку покрытия) выполните одну команду:
-   pytest -v --cov=services --cov=db --cov-report=term-missing
+   pytest -v tests/ --cov=services --cov=db --cov-report=term-missing
 
 ## Стандарты кодирования и CI
 - В проекте настроен линтер **Ruff** (конфигурация в `pyproject.toml`).
