@@ -32,4 +32,4 @@ jobs:
     - name: Запуск тестов с покрытием (pytest-cov)
       run: |
         pip install pytest-cov
-        pytest -v --cov=services --cov=db --cov-report=term-missing --cov-fail-under=60
+        pytest -v tests/ --cov=services --cov=db --cov-report=term-missing --cov-fail-under=60
