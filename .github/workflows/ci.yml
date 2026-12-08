@@ -33,3 +33,14 @@ jobs:
       run: |
         pip install pytest-cov
         pytest -v tests/ --cov=services --cov=db --cov-report=term-missing --cov-fail-under=60
+
+  # НОВАЯ ДЖОБА ДЛЯ DOCKER
+  docker-build:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v4
+        
+      - name: Сборка Docker-образа
+        run: docker build -t restaurant-reservation:test .
