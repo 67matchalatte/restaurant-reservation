@@ -1,0 +1,35 @@
+Изолированный Git-эксперимент, не история team main
+$ git merge feature/conflict-b
+Auto-merging demo.txt
+CONFLICT (content): Merge conflict in demo.txt
+Automatic merge failed; fix conflicts and then commit the result.
+UU demo.txt
+<<<<<<< HEAD
+limit=20 # restaurant maximum
+=======
+limit=20 # configured ceiling
+>>>>>>> feature/conflict-b
+Resolution:
+limit=20 # configured restaurant maximum
+07b8542 Resolve both capacity comments
+1d75a1a Clarify capacity
+ad1bc6e Document configured ceiling
+Bisect: isolated deliberate failure
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[09d9c0665d648a3bf0d9c36f7ea95c538503aea5] Introduce deliberate demo defect
+running 'sh' '-c' 'grep -q "^limit=20$" demo.txt'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[3de5b81810d41209782df3882a44ab78dd99a829] Add note
+running 'sh' '-c' 'grep -q "^limit=20$" demo.txt'
+09d9c0665d648a3bf0d9c36f7ea95c538503aea5 is the first 'bad' commit
+commit 09d9c0665d648a3bf0d9c36f7ea95c538503aea5
+Author: Local engineering exercise <local-review@example.invalid>
+Date:   Wed Dec 23 12:10:50 2026 +0400
+
+    Introduce deliberate demo defect
+
+ demo.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bisect found first 'bad' commit
+Previous HEAD position was 3de5b81 Add note
+Switched to branch 'demo-bisect'
