@@ -1,0 +1,5 @@
+Catalog DB, 1000 synthetic bookings, n=30: median=0.08 ms; max=0.40 ms
+[SMS] Уважаемый(ая) Test, ваша бронь B-51CA39 успешно создана!
+10 concurrent same-slot service calls: ok=1, busy=9
+Active persisted bookings: 1
+Scope: SQLite/service only; not HTTP load, not a 99% availability measurement.

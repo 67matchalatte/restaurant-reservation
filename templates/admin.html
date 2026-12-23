@@ -1,11 +1,21 @@
 {% extends "base.html" %}{% block body %}
 <h3>Кабинет администратора — брони</h3>
+<form method="get" action="{{ url_for('admin') }}">
+<label for="admin-date">Дата</label>
+<input id="admin-date" type="date" name="date" value="{{ selected_day }}">
+<label for="admin-status">Статус</label>
+<select id="admin-status" name="status">
+<option value="">Все</option>
+{% for status in statuses %}<option value="{{ status }}" {% if status == selected_status %}selected{% endif %}>{{ status }}</option>{% endfor %}
+</select>
+<button>Фильтр</button>
+</form>
 <table><tr><th>№</th><th>Гость</th><th>Телефон</th><th>Дата</th><th>Время</th><th>Столик</th><th>Статус</th><th>Действия</th></tr>
 {% for b in bookings %}<tr><td>{{ b.number }}</td><td>{{ b.name }}</td><td>{{ b.phone }}</td><td>{{ b.booking_date }}</td>
 <td>{{ b.booking_time }}</td><td>{{ b.table_id }}</td><td>{{ b.status }}</td><td>
 {% if b.status=='ОЖИДАЕТ' %}
- <form method="post" action="{{ url_for('admin_action', bid=b.id, action='confirm') }}" style="display:inline"><button>✓</button></form>
- <form method="post" action="{{ url_for('admin_action', bid=b.id, action='reject') }}" style="display:inline"><button>✗</button></form>
+ <form method="post" action="{{ url_for('admin_action', bid=b.id, action='confirm') }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>✓</button></form>
+ <form method="post" action="{{ url_for('admin_action', bid=b.id, action='reject') }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>✗</button></form>
 {% else %}–{% endif %}</td></tr>
 {% else %}<tr><td colspan="8">Броней пока нет</td></tr>{% endfor %}</table>
 <p><i>Заглушки в v0.1: редактирование брони, управление столиками, часы работы (ФТ-13…15).</i></p>

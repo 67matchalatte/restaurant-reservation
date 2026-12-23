@@ -1,0 +1,76 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_malformed_numeric_booking_returns_400[table_id] _____________
+tests/test_burkova_regression.py:27: in test_malformed_numeric_booking_returns_400
+    assert client.post("/bookings", data=form).status_code == 400
+E   AssertionError: assert 500 == 400
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+E    +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = post('/bookings', data={'table_id': 'abc', 'guests': '2', 'name': 'Тест', 'phone': '+79990000000', ...})
+E    +      where post = <FlaskClient <Flask 'app'>>.post
+------------------------------ Captured log call -------------------------------
+ERROR    app:app.py:875 Exception on /bookings [POST]
+Traceback (most recent call last):
+  File "<dependencies>/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<dependencies>/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<dependencies>/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<dependencies>/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app.py", line 35, in booking_create
+    table_id, guests = int(f.get("table_id", 0)), int(f.get("guests") or 0)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+______________ test_malformed_numeric_booking_returns_400[guests] ______________
+tests/test_burkova_regression.py:27: in test_malformed_numeric_booking_returns_400
+    assert client.post("/bookings", data=form).status_code == 400
+E   AssertionError: assert 500 == 400
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+E    +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = post('/bookings', data={'table_id': '1', 'guests': 'abc', 'name': 'Тест', 'phone': '+79990000000', ...})
+E    +      where post = <FlaskClient <Flask 'app'>>.post
+------------------------------ Captured log call -------------------------------
+ERROR    app:app.py:875 Exception on /bookings [POST]
+Traceback (most recent call last):
+  File "<dependencies>/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<dependencies>/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<dependencies>/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<dependencies>/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app.py", line 35, in booking_create
+    table_id, guests = int(f.get("table_id", 0)), int(f.get("guests") or 0)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+_________ test_notification_failure_does_not_cancel_committed_booking __________
+tests/test_burkova_regression.py:34: in fail
+    raise RuntimeError("Notification unavailable")
+E   RuntimeError: Notification unavailable
+
+During handling of the above exception, another exception occurred:
+tests/test_burkova_regression.py:37: in test_notification_failure_does_not_cancel_committed_booking
+    status, number = create_booking(
+services.py:74: in create_booking
+    con.execute("ROLLBACK")
+E   sqlite3.OperationalError: cannot rollback - no transaction is active
+____________________ test_admin_filters_by_date_and_status _____________________
+tests/test_burkova_regression.py:66: in test_admin_filters_by_date_and_status
+    assert b"B-OTHER" not in response.data
+E   assert b'B-OTHER' not in b'<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, in...d1\x8b \xd1\x80\xd0\xb0\xd0\xb1\xd0\xbe\xd1\x82\xd1\x8b (\xd0\xa4\xd0\xa2-13\xe2\x80\xa615).</i></p>\n\n</body></html>'
+E    +  where b'<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, in...d1\x8b \xd1\x80\xd0\xb0\xd0\xb1\xd0\xbe\xd1\x82\xd1\x8b (\xd0\xa4\xd0\xa2-13\xe2\x80\xa615).</i></p>\n\n</body></html>' = <WrapperTestResponse 1908 bytes [200 OK]>.data
+=========================== short test summary info ============================
+FAILED tests/test_burkova_regression.py::test_malformed_numeric_booking_returns_400[table_id]
+FAILED tests/test_burkova_regression.py::test_malformed_numeric_booking_returns_400[guests]
+FAILED tests/test_burkova_regression.py::test_notification_failure_does_not_cancel_committed_booking
+FAILED tests/test_burkova_regression.py::test_admin_filters_by_date_and_status
+4 failed in 0.45s
