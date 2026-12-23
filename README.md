@@ -30,8 +30,15 @@
 ## Как запустить
 1. Установите зависимости:
    pip install -r requirements.txt
-2. Запустите приложение:
+2. Задайте локальный пароль администратора и случайный секрет сессии (не храните их в Git):
+   ```sh
+   read -rs ADMIN_PASSWORD; export ADMIN_PASSWORD
+   export SECRET_KEY=$(python -c 'import secrets; print(secrets.token_hex(32))')
+   ```
+3. Запустите приложение:
    python app.py
+
+   Кабинет администратора: пользователь admin, пароль из ADMIN_PASSWORD.
 
 ### Запуск тестов
 Для запуска автотестов (включая проверку покрытия) выполните одну команду:
@@ -54,7 +61,7 @@
 - **Диаграмма последовательностей:**
   - [Посмотреть картинку (PNG)](docs/uml/sequence-booking.png)
   - [Исходный код диаграммы (PlantUML)](docs/uml/sequence-booking.puml)
-- [C4 — контекст](docs/architecture/c4-context.png.drawio.png)
+- [C4 — контекст](docs/architecture/c4-context.drawio.png)
 - [C4 — контейнеры](docs/architecture/c4-container.drawio.png)
 
 ### Архитектурные решения (ADR)
@@ -68,3 +75,6 @@
 - [Чек-лист ревью моделей](docs/review-models.md)
 - [Качественные сценарии](docs/architecture/quality-scenarios.md)
 - [Отчет о разрешении конфликта слияния](docs/merge-conflict.md)
+
+## Дополнительные материалы проверки
+- [Дополнительная локальная проверка: баг-репорты, качество и трассировка](docs/burkova/README.md).
